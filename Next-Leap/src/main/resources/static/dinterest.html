@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interests & Preferences</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #48cae4, #0096c7, #00b4d8, #90e0ef);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 15px;
+      color: white;
+      font-size: 2rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+      cursor: grab;
+      position: relative;
+    }
+
+    .card:active {
+      cursor: grabbing;
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #0077b6;
+    }
+
+    .options label {
+      display: block;
+      margin: 8px 0;
+      font-size: 1rem;
+    }
+
+    .options input {
+      margin-right: 10px;
+    }
+
+    .next-btn {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .next-btn button {
+      padding: 15px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #0077b6, #023e8a);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .next-btn button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #0096c7, #03045e);
+    }
+  </style>
+</head>
+<body>
+  <header>✨ Tell Us About Your Interests ✨</header>
+
+  <form id="interestForm">
+    <div class="container">
+      <!-- Question 1 -->
+      <div class="card" draggable="true">
+        <h3>1. Which fields excite you the most? (Select multiple)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="field" value="Science"> Science</label>
+          <label><input type="checkbox" name="field" value="Arts"> Arts</label>
+          <label><input type="checkbox" name="field" value="Commerce"> Commerce</label>
+          <label><input type="checkbox" name="field" value="Technology"> Technology</label>
+          <label><input type="checkbox" name="field" value="Sports"> Sports</label>
+          <label><input type="checkbox" name="field" value="Music"> Music</label>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="card" draggable="true">
+        <h3>2. Preferred working style? (Select multiple)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="work" value="People"> People</label>
+          <label><input type="checkbox" name="work" value="Machines"> Machines</label>
+          <label><input type="checkbox" name="work" value="Both"> Both</label>
+          <label><input type="checkbox" name="work" value="Alone"> Alone</label>
+          <label><input type="checkbox" name="work" value="Team"> Team</label>
+          <label><input type="checkbox" name="work" value="Remote"> Remote</label>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="card" draggable="true">
+        <h3>3. Which skills do you want to improve the most? (Select multiple)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="skill" value="Communication"> Communication</label>
+          <label><input type="checkbox" name="skill" value="Coding"> Coding</label>
+          <label><input type="checkbox" name="skill" value="Creativity"> Creativity</label>
+          <label><input type="checkbox" name="skill" value="Problem Solving"> Problem Solving</label>
+          <label><input type="checkbox" name="skill" value="Leadership"> Leadership</label>
+          <label><input type="checkbox" name="skill" value="Design"> Design</label>
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="card" draggable="true">
+        <h3>4. Do you like research and analysis? (Select multiple)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="research" value="Yes"> Yes</label>
+          <label><input type="checkbox" name="research" value="No"> No</label>
+          <label><input type="checkbox" name="research" value="Maybe"> Maybe</label>
+          <label><input type="checkbox" name="research" value="Experiment"> Experiment</label>
+          <label><input type="checkbox" name="research" value="Reading"> Reading</label>
+          <label><input type="checkbox" name="research" value="Observation"> Observation</label>
+        </div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="card" draggable="true">
+        <h3>5. What motivates you the most? (Select multiple)</h3>
+        <div class="options">
+          <label><input type="checkbox" name="motivation" value="Money"> Money</label>
+          <label><input type="checkbox" name="motivation" value="Passion"> Passion</label>
+          <label><input type="checkbox" name="motivation" value="Impact"> Making an Impact</label>
+          <label><input type="checkbox" name="motivation" value="Growth"> Growth & Learning</label>
+          <label><input type="checkbox" name="motivation" value="Recognition"> Recognition</label>
+          <label><input type="checkbox" name="motivation" value="Challenge"> Challenge</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="next-btn">
+      <button type="submit">🚀 Submit</button>
+    </div>
+  </form>
+
+  <script>
+    // Form Validation for at least 1 checkbox per question
+    document.getElementById("interestForm").addEventListener("submit", function(e) {
+      const groups = ["field","work","skill","research","motivation"];
+      let valid = true;
+
+      groups.forEach(g => {
+        const selected = document.querySelectorAll(`input[name="${g}"]:checked`);
+        if(selected.length === 0){
+          alert("⚠️ Please select at least one option for each question.");
+          valid = false;
+        }
+      });
+
+      if(!valid){
+        e.preventDefault();
+      } else {
+        alert("✅ Thank you! Your interests are submitted.");
+      }
+    });
+
+    // Drag & Drop for Movable Cards
+    const cards = document.querySelectorAll(".card");
+    const container = document.querySelector(".container");
+
+    let dragItem = null;
+
+    cards.forEach(card => {
+      card.addEventListener("dragstart", () => {
+        dragItem = card;
+        setTimeout(() => (card.style.display = "none"), 0);
+      });
+
+      card.addEventListener("dragend", () => {
+        dragItem.style.display = "block";
+        dragItem = null;
+      });
+    });
+
+    container.addEventListener("dragover", e => {
+      e.preventDefault();
+      const afterElement = getDragAfterElement(container, e.clientY);
+      if (afterElement == null) {
+        container.appendChild(dragItem);
+      } else {
+        container.insertBefore(dragItem, afterElement);
+      }
+    });
+
+    function getDragAfterElement(container, y) {
+      const draggableElements = [...container.querySelectorAll(".card:not([style*='display: none'])")];
+
+      return draggableElements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if (offset < 0 && offset > closest.offset) {
+          return { offset: offset, element: child };
+        } else {
+          return closest;
+        }
+      }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+  </script>
+</body>
+</html>

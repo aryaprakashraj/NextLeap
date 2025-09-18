@@ -1,0 +1,36 @@
+{
+  "science": {
+    "B.Sc Computer Science": {
+      "interests": ["technology", "programming", "math"],
+      "skills": ["logical thinking", "problem solving", "coding"],
+      "careers": ["Software Developer", "Data Scientist", "AI Engineer"]
+    },
+    "B.E Engineering": {
+      "interests": ["machines", "innovation", "design"],
+      "skills": ["math", "physics", "analytical thinking"],
+      "careers": ["Mechanical Engineer", "Civil Engineer", "Electrical Engineer"]
+    },
+    "MBBS": {
+      "interests": ["biology", "healthcare", "helping people"],
+      "skills": ["patience", "memory", "observation"],
+      "careers": ["Doctor", "Surgeon", "Medical Researcher"]
+    }
+  },
+  "arts": {
+    "B.Com": {
+      "interests": ["finance", "business", "management"],
+      "skills": ["math", "accounting", "communication"],
+      "careers": ["Accountant", "Financial Analyst", "Entrepreneur"]
+    },
+    "B.A History": {
+      "interests": ["history", "culture", "research"],
+      "skills": ["writing", "analysis", "memory"],
+      "careers": ["Historian", "Archaeologist", "Teacher"]
+    },
+    "Law": {
+      "interests": ["justice", "debate", "social issues"],
+      "skills": ["public speaking", "logic", "research"],
+      "careers": ["Lawyer", "Judge", "Legal Advisor"]
+    }
+  }
+}

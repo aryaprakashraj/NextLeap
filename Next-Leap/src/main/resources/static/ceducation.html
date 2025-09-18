@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education Details</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* Animated Gradient Background */
+      background: linear-gradient(-45deg, #ff6b6b, #f7b267, #ffd166, #ffb5a7);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      width: 400px;
+      animation: float 4s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff4d6d;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus, select:focus {
+      border: 1px solid #ff4d6d;
+      box-shadow: 0 0 8px rgba(255, 77, 109, 0.4);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ff4d6d, #ff6b6b);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #c9184a, #ff4d6d);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Education Details</h2>
+    <form action="dinterest.html">
+      <label>Qualification</label>
+      <input type="text" value="12th" readonly>
+      
+      <label>Group of Study</label>
+      <select id="group" onchange="showSubjects()" required>
+        <option value="">Select Group</option>
+        <option value="science">Science</option>
+        <option value="commerce">Commerce</option>
+        <option value="arts">Arts</option>
+      </select>
+
+      <div id="subjects"></div>
+
+      <label>Cutoff *</label>
+      <input type="number" min="0" max="200" required>
+      
+      <button type="submit">Next</button>
+    </form>
+  </div>
+
+  <script>
+    function showSubjects(){
+      let group = document.getElementById("group").value;
+      let subjectsDiv = document.getElementById("subjects");
+      subjectsDiv.innerHTML = "";
+      if(group==="science"){
+        subjectsDiv.innerHTML = `
+          <label>Physics Marks</label><input type="number" min="0" max="100" required>
+          <label>Chemistry Marks</label><input type="number" min="0" max="100" required>
+          <label>Biology/Maths Marks</label><input type="number" min="0" max="100" required>
+        `;
+      } else if(group==="commerce"){
+        subjectsDiv.innerHTML = `
+          <label>Accountancy Marks</label><input type="number" min="0" max="100" required>
+          <label>Business Studies Marks</label><input type="number" min="0" max="100" required>
+          <label>Economics Marks</label><input type="number" min="0" max="100" required>
+        `;
+      } else if(group==="arts"){
+        subjectsDiv.innerHTML = `
+          <label>History Marks</label><input type="number" min="0" max="100" required>
+          <label>Political Science Marks</label><input type="number" min="0" max="100" required>
+          <label>English Marks</label><input type="number" min="0" max="100" required>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
